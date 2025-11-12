@@ -1,0 +1,40 @@
+{% extends 'app_veterinaria/base.html' %}
+
+{% block title %}Crear Nuevo Propietario{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h1>Registrar Nuevo Propietario</h1>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %} <!-- Este token es ESENCIAL para la seguridad de Django (protección CSRF) -->
+                
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" class="form-control" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="direccion" class="form-label">Dirección:</label>
+                    <input type="text" id="direccion" name="direccion" class="form-control" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono:</label>
+                    <input type="text" id="telefono" name="telefono" class="form-control" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email:</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-success">Guardar Propietario</button>
+                <a href="{% url 'listar_propietarios' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

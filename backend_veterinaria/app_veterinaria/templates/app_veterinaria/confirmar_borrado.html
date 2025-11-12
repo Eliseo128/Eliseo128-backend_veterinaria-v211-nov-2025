@@ -1,0 +1,22 @@
+{% extends 'app_veterinaria/base.html' %}
+
+{% block title %}Confirmar Borrado{% endblock %}
+
+{% block content %}
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">¡Confirmación Requerida!</h4>
+        <p>¿Estás seguro de que quieres borrar a este propietario? Esta acción no se puede deshacer.</p>
+        <hr>
+        <p class="mb-0">
+            <strong>Nombre:</strong> {{ propietario.nombre }}<br>
+            <strong>Email:</strong> {{ propietario.email }}
+        </p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, estoy seguro. Borrar.</button>
+        <a href="{% url 'listar_propietarios' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+
+{% endblock %}
