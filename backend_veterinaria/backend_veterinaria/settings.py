@@ -25,7 +25,25 @@ SECRET_KEY = 'django-insecure-^=6-_k)oh!n9-fpcd1qd0rf(!8y2!!8cc*so1if(!*ydv@*_dc
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+
+
+# --- SETTINGS FOR IFRAME/PREVIEW PANEL ---
+# These settings are necessary to allow the app to work correctly inside
+# the development environment's preview panel (which is an iframe).
+
+# 1. Trust the origin of the preview panel to allow POST requests (CSRF)
+CSRF_TRUSTED_ORIGINS = ['https://*.preview.app.github.dev']
+
+# 2. Set SameSite=None for CSRF and Session cookies to allow them in a cross-site context
+CSRF_COOKIE_SAMESITE = 'None'
+SESSION_COOKIE_SAMESITE = 'None'
+
+# 3. Mark the cookies as Secure (required when SameSite is 'None')
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
+
+# --- END OF IFRAME SETTINGS ---
 
 
 # Application definition
